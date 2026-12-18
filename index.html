@@ -1,0 +1,110 @@
+<h3>غابة</h3>
+        <p>صنوبر وأرز وقليل من الحمضيات</p>
+        <span class="price">5 $</span>
+        <button class="add" onclick="add('غابة', 5)">أضف للسلة</button>
+      </div>
+      <div class="card">
+        <div class="color" style="background:#d8c9a8"></div>
+        <h3>فانيلا دافئة</h3>
+        <p>فانيلا وخشب الصندل</p>
+        <span class="price">5 $</span>
+        <button class="add" onclick="add('فانيلا دافئة', 5)">أضف للسلة</button>
+      </div>
+      <div class="card">
+        <div class="color" style="background:#7fa38a"></div>
+        <h3>شاي أخضر</h3>
+        <p>شاي أخضر ونعناع طازج</p>
+        <span class="price">4 $</span>
+        <button class="add" onclick="add('شاي أخضر', 4)">أضف للسلة</button>
+      </div>
+      <div class="card">
+        <div class="color" style="background:#c9b896"></div>
+        <h3>قطن نظيف</h3>
+        <p>رائحة غسيل نظيف وبودرة خفيفة</p>
+        <span class="price">4 $</span>
+        <button class="add" onclick="add('قطن نظيف', 4)">أضف للسلة</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ليش شموعنا</h2>
+    <div class="why">
+      <div><h3>شمع صويا طبيعي</h3><p>يحترق بهدوء وبدون سخام.</p></div>
+      <div><h3>دفعات صغيرة</h3><p>نصب كل دفعة بإيدينا ونفحصها قبل التغليف.</p></div>
+      <div><h3>رائحة مريحة</h3><p>تملأ الغرفة بدون ما تتعب الراس.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="order">
+      <h2>جاهز تطلب؟</h2>
+      <p>راسلنا على واتساب وحدد الشمعة والكمية.</p>
+      <a class="btn" href="https://wa.me/963944827456" dir="ltr">0944 827 456</a>
+    </div>
+  </section>
+
+  <footer>© Lune_store17</footer>
+
+  <button class="fab" onclick="toggleCart(true)">السلة (<span id="count">0</span>)</button>
+
+  <div class="panel" id="panel" hidden>
+    <div class="sheet">
+      <h2>سلتك</h2>
+      <div id="items"></div>
+      <div class="total">المجموع: <span id="total">0</span> $</div>
+      <a class="btn" id="send" href="#">اطلب عبر واتساب</a>
+      <button class="btn close" onclick="toggleCart(false)">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    var PHONE = '963944827456';
+    var cart = {};
+
+    function add(name, price) {
+      if (!cart[name]) cart[name] = { price: price, qty: 0 };
+      cart[name].qty++;
+      render();
+    }
+
+    function change(name, d) {
+      cart[name].qty += d;
+      if (cart[name].qty <= 0) delete cart[name];
+      render();
+    }
+
+    function toggleCart(open) {
+      document.getElementById('panel').hidden = !open;
+    }
+
+    function render() {
+      var names = Object.keys(cart);
+      var count = 0, total = 0, html = '';
+      var msg = 'مرحباً، بدي أطلب من Lune_store17:\n';
+
+      names.forEach(function (n) {
+        var it = cart[n];
+        count += it.qty;
+        total += it.qty * it.price;
+        msg += '- ' + n + ' × ' + it.qty + '\n';
+        html += '<div class="row"><span>' + n + '</span><span>' +
+          '<button onclick="change(\'' + n + '\', -1)">−</button> ' + it.qty +
+          ' <button onclick="change(\'' + n + '\', 1)">+</button></span></div>';
+      });
+
+      if (names.length === 0) html = '<p>السلة فاضية.</p>';
+
+      document.getElementById('items').innerHTML = html;
+      document.getElementById('count').textContent = count;
+      document.getElementById('total').textContent = total;
+
+      var send = document.getElementById('send');
+      send.style.display = names.length ? 'block' : 'none';
+      send.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg + 'المجموع: ' + total + ' $');
+    }
+
+    render();
+  </script>
+</body>
+</html>
